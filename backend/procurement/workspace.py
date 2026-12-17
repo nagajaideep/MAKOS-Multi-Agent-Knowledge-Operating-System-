@@ -116,6 +116,13 @@ class Workspace:
 
     def new_run(self):
         with self.transaction(True) as (db, run):
+            if db.execute(
+                "SELECT 1 FROM proposals WHERE run=? AND status IN ('filing','uncertain')",
+                (run,),
+            ).fetchone():
+                raise ValueError(
+                    "Complete ticket verification before starting another replay."
+                )
             return db.execute("INSERT INTO runs(started) VALUES(?)", (now(),)).lastrowid
 
     @staticmethod

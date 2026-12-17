@@ -220,3 +220,49 @@ class Workspace:
                 "totals": totals(db, run),
                 "proposal": dict(proposal) if proposal else None,
             }
+
+    def advance(self, actor, key, expected_run, expected_pos, through=None):
+        """Release the next genuine event, or a batch, and refresh watched evidence atomically."""
+        start = time.perf_counter()
+        with self.transaction(True) as (db, run):
+            pos = self.position(db, run, key)
+            if (expected_run, expected_pos) != (run, pos):
+                raise ValueError("The replay already moved. Check the latest revision.")
+            if db.execute(
+                "SELECT 1 FROM proposals WHERE run=? AND item=? AND status='filing'",
+                (run, key),
+            ).fetchone():
+                raise ValueError("Wait for the ticket read-back before advancing.")
+            target = pos + 1 if through is None else through
+            if target <= pos:
+                raise ValueError("A replay can only move forward.")
+            current = self.current(db, run, key, pos)
+            if not current or not self.sharing:
+                # The replay controller can check positions, but never exposes unreleased content.
+                with closing(archive.connect()) as original:
+                    if not original.execute(
+                        "SELECT 1 FROM item JOIN event USING(trace) WHERE id=? AND pos=?",
+                        (key, target),
+                    ).fetchone():
+                        raise ValueError("No further event at this position.")
+            db.execute(
+                "INSERT OR REPLACE INTO cursor VALUES(?,?,?)", (run, key, target)
+            )
+            log(
+                db,
+                run,
+                key,
+                actor,
+                "release",
+                question=f"Released positions {pos + 1}–{target}",
+            )
+            db.execute(
+                "UPDATE proposals SET status='stale' WHERE run=? AND item=? AND status='pending'",
+                (run, key),
+            )
+            if current and self.sharing:
+                clause = json.loads(current["body"])["rule"]
+                self.compute(
+                    db, run, key, target, "source", "refresh", start, clause=clause
+                )
+            return target

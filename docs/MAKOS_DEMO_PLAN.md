@@ -1,3 +1,5 @@
+> The current Stage II plan is [Procurement replay](BUILD_PLAN.md). This document covers the original vendor workflow.
+
 # MAKOS: Ask Once, Answer Everyone
 
 **A role-aware, evidence-backed multi-agent knowledge layer for Indian procurement**

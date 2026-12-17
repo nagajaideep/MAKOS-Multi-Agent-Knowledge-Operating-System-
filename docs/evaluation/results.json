@@ -1,0 +1,369 @@
+{
+  "source": {
+    "items": 251734,
+    "orders": 76349,
+    "events": 1595923,
+    "activities": 42,
+    "sha256": "af63bc687fc4152f2123b05c3af7772b37ef3fce2d3f67f812666c9e356baae7",
+    "url": "https://data.4tu.nl/file/35ed7122-966a-484e-a0e1-749b64e3366d/864493d1-3a58-47f6-ad6f-27f95f995828",
+    "categories": {
+      "2-way match": 1044,
+      "3-way match, invoice after GR": 15182,
+      "3-way match, invoice before GR": 221010,
+      "Consignment": 14498
+    }
+  },
+  "python": "3.14.3",
+  "sqlite": "3.50.4",
+  "system": "Windows",
+  "architecture": "AMD64",
+  "retrieval": {
+    "recall_at_1": 0.9166666666666666,
+    "mrr": 0.9583333333333334,
+    "queries": [
+      {
+        "query": "invoice after GR",
+        "section": 1,
+        "rank": 1
+      },
+      {
+        "query": "goods receipt based verification",
+        "section": 1,
+        "rank": 1
+      },
+      {
+        "query": "invoice follows receipt",
+        "section": 1,
+        "rank": 1
+      },
+      {
+        "query": "invoice before GR",
+        "section": 2,
+        "rank": 1
+      },
+      {
+        "query": "batch process removes block",
+        "section": 2,
+        "rank": 1
+      },
+      {
+        "query": "can an invoice arrive before goods receipt",
+        "section": 2,
+        "rank": 1
+      },
+      {
+        "query": "two way match",
+        "section": 3,
+        "rank": 2
+      },
+      {
+        "query": "partial invoices",
+        "section": 3,
+        "rank": 1
+      },
+      {
+        "query": "order value without separate goods receipt",
+        "section": 3,
+        "rank": 1
+      },
+      {
+        "query": "consignment",
+        "section": 4,
+        "rank": 1
+      },
+      {
+        "query": "invoice handled separately",
+        "section": 4,
+        "rank": 1
+      },
+      {
+        "query": "absence of invoice against the item",
+        "section": 4,
+        "rank": 1
+      }
+    ]
+  },
+  "corpus": {
+    "statuses": {
+      "cleared": 151515,
+      "review": 51662,
+      "incomplete": 12415,
+      "matched": 19652,
+      "separate": 11830,
+      "unblocked": 4559,
+      "waiting": 101
+    },
+    "items": 251734,
+    "cancellation_after_clearance": 2408,
+    "extra": 0,
+    "missed": 0
+  },
+  "rules": {
+    "independent": {
+      "reads": 600,
+      "searches": 600,
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "failures": 0,
+      "requests": 600,
+      "refreshes": 0,
+      "reused": 0,
+      "batch_ms": {
+        "p50": 258.524,
+        "p95": 361.122
+      },
+      "request_ms": {
+        "p50": 4.555,
+        "p95": 7.354
+      }
+    },
+    "shared": {
+      "reads": 60,
+      "searches": 30,
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "failures": 0,
+      "requests": 600,
+      "refreshes": 30,
+      "reused": 570,
+      "batch_ms": {
+        "p50": 226.053,
+        "p95": 314.428
+      },
+      "request_ms": {
+        "p50": 3.381,
+        "p95": 5.301
+      }
+    }
+  },
+  "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "ollama": "0.34.2",
+  "model_check": {
+    "correct": 15,
+    "n": 20,
+    "observations": [
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 215,
+        "output": 6,
+        "choice": "2-way match",
+        "agrees": true,
+        "key": "4507075964_00010",
+        "category": "2-way match"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 213,
+        "output": 6,
+        "choice": "2-way match",
+        "agrees": true,
+        "key": "4507076000_00010",
+        "category": "2-way match"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 212,
+        "output": 6,
+        "choice": "2-way match",
+        "agrees": true,
+        "key": "4507076129_00210",
+        "category": "2-way match"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 215,
+        "output": 6,
+        "choice": "2-way match",
+        "agrees": true,
+        "key": "4508076191_00020",
+        "category": "2-way match"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 215,
+        "output": 6,
+        "choice": "2-way match",
+        "agrees": true,
+        "key": "4508076250_00010",
+        "category": "2-way match"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 222,
+        "output": 10,
+        "choice": "3-way match, invoice after GR",
+        "agrees": true,
+        "key": "2000000001_00001",
+        "category": "3-way match, invoice after GR"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 216,
+        "output": 10,
+        "choice": "3-way match, invoice after GR",
+        "agrees": true,
+        "key": "2000000147_00001",
+        "category": "3-way match, invoice after GR"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 217,
+        "output": 10,
+        "choice": "3-way match, invoice after GR",
+        "agrees": true,
+        "key": "4507000906_00100",
+        "category": "3-way match, invoice after GR"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 217,
+        "output": 10,
+        "choice": "3-way match, invoice after GR",
+        "agrees": true,
+        "key": "4507001878_00001",
+        "category": "3-way match, invoice after GR"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 216,
+        "output": 10,
+        "choice": "3-way match, invoice after GR",
+        "agrees": true,
+        "key": "4507003220_00020",
+        "category": "3-way match, invoice after GR"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 216,
+        "output": 10,
+        "choice": "3-way match, invoice before GR",
+        "agrees": true,
+        "key": "2000000000_00001",
+        "category": "3-way match, invoice before GR"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 216,
+        "output": 10,
+        "choice": "3-way match, invoice before GR",
+        "agrees": true,
+        "key": "2000000144_00002",
+        "category": "3-way match, invoice before GR"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 216,
+        "output": 10,
+        "choice": "3-way match, invoice before GR",
+        "agrees": true,
+        "key": "4507000245_00001",
+        "category": "3-way match, invoice before GR"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 216,
+        "output": 10,
+        "choice": "3-way match, invoice before GR",
+        "agrees": true,
+        "key": "4507000312_00010",
+        "category": "3-way match, invoice before GR"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 216,
+        "output": 10,
+        "choice": "3-way match, invoice before GR",
+        "agrees": true,
+        "key": "4507000414_00030",
+        "category": "3-way match, invoice before GR"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 210,
+        "output": 10,
+        "choice": "3-way match, invoice after GR",
+        "agrees": false,
+        "key": "4507000256_00010",
+        "category": "Consignment"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 211,
+        "output": 10,
+        "choice": "3-way match, invoice after GR",
+        "agrees": false,
+        "key": "4507000921_00010",
+        "category": "Consignment"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 211,
+        "output": 10,
+        "choice": "3-way match, invoice after GR",
+        "agrees": false,
+        "key": "4507001853_00570",
+        "category": "Consignment"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 211,
+        "output": 10,
+        "choice": "3-way match, invoice after GR",
+        "agrees": false,
+        "key": "4507002364_00010",
+        "category": "Consignment"
+      },
+      {
+        "model": "qwen2.5:0.5b",
+        "input": 211,
+        "output": 10,
+        "choice": "3-way match, invoice after GR",
+        "agrees": false,
+        "key": "4507002711_00110",
+        "category": "Consignment"
+      }
+    ]
+  },
+  "model": {
+    "independent": {
+      "reads": 20,
+      "searches": 20,
+      "calls": 20,
+      "input": 4340,
+      "output": 200,
+      "failures": 0,
+      "requests": 20,
+      "refreshes": 0,
+      "reused": 0,
+      "batch_ms": {
+        "p50": 17223.181,
+        "p95": 17223.181
+      },
+      "request_ms": {
+        "p50": 812.24,
+        "p95": 1119.028
+      }
+    },
+    "shared": {
+      "reads": 2,
+      "searches": 1,
+      "calls": 2,
+      "input": 434,
+      "output": 20,
+      "failures": 0,
+      "requests": 20,
+      "refreshes": 1,
+      "reused": 19,
+      "batch_ms": {
+        "p50": 2546.5,
+        "p95": 2546.5
+      },
+      "request_ms": {
+        "p50": 6.253,
+        "p95": 7.919
+      }
+    }
+  }
+}
